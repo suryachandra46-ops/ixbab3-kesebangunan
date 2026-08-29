@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kesebangunan - Matematika Kelas 9</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- MathJax -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Animated Blobs */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+        
+        /* Hide scrollbar for tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 relative min-h-screen overflow-x-hidden flex flex-col">
+
+    <!-- Background Blobs -->
+    <div class="fixed inset-0 w-full h-full z-[-1] overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-fuchsia-300 rounded-full mix-blend-multiply filter blur-[60px] opacity-60 animate-blob"></div>
+        <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-violet-300 rounded-full mix-blend-multiply filter blur-[60px] opacity-60 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-1/3 w-96 h-96 bg-emerald-300 rounded-full mix-blend-multiply filter blur-[60px] opacity-60 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- MAIN WRAPPER (To push footer to bottom) -->
+    <div class="flex-grow flex flex-col">
+    
+        <!-- ========================================== -->
+        <!-- VIEW 1: LANDING PAGE -->
+        <!-- ========================================== -->
+        <div id="landingView" class="flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-500">
+            <div class="text-center max-w-4xl mx-auto glass-panel p-10 md:p-16 rounded-[2.5rem] shadow-xl">
+                
+                <!-- Badge -->
+                <div class="inline-block px-6 py-2 rounded-full bg-violet-100 border border-violet-200 text-violet-700 font-bold text-sm tracking-wide mb-6 shadow-sm">
+                    <i class="fa-solid fa-book-open mr-2"></i> Matematika SMP/MTs Kelas IX - Bab 3
+                </div>
+                
+                <!-- Title -->
+                <h1 class="text-5xl md:text-7xl font-black text-violet-700 mb-6 leading-tight drop-shadow-sm">
+                    Kesebangunan
+                </h1>
+                
+                <!-- Description -->
+                <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Pernahkah kamu melihat miniatur mobil atau maket bangunan? Di bab ini, kita akan mempelajari rahasia di balik benda-benda yang memiliki bentuk sama persis, meskipun ukurannya berbeda!
+                </p>
+                
+                <!-- 3 Feature Cards (Pancasila) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-white p-6 rounded-[2rem] shadow-md hover:-translate-y-2 transition-transform duration-300 border border-slate-100">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 text-purple-600 text-2xl">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800">Bernalar Kritis</h3>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-[2rem] shadow-md hover:-translate-y-2 transition-transform duration-300 border border-slate-100">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-500 text-2xl">
+                            <i class="fa-regular fa-lightbulb"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800">Kreatif</h3>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-[2rem] shadow-md hover:-translate-y-2 transition-transform duration-300 border border-slate-100">
+                        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-500 text-2xl">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800">Mandiri</h3>
+                    </div>
+                </div>
+                
+                <!-- CTA Button -->
+                <button onclick="startLearning()" class="w-full md:w-auto px-10 py-4 bg-violet-600 hover:bg-violet-700 text-white rounded-full font-bold text-lg shadow-[0_10px_20px_-10px_rgba(124,58,237,0.7)] hover:shadow-[0_15px_25px_-10px_rgba(124,58,237,0.8)] transition-all duration-300 flex items-center justify-center mx-auto">
+                    Mulai Belajar Sekarang <i class="fa-solid fa-arrow-right ml-3"></i>
+                </button>
+                
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VIEW 2: CONTENT PAGE -->
+        <!-- ========================================== -->
+        <div id="contentView" class="hidden flex-col w-full max-w-5xl mx-auto p-4 md:p-6 transition-opacity duration-500 flex-grow">
+            
+            <!-- Header Area -->
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="goHome()" class="p-3 bg-white/80 hover:bg-white text-slate-600 hover:text-violet-600 rounded-full shadow-sm backdrop-blur-sm transition-all border border-slate-200">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="text-xl md:text-2xl font-bold text-slate-800">
+                    <i class="fa-solid fa-shapes text-violet-600 mr-2"></i> Kesebangunan
+                </h2>
+                <div class="w-10"></div> <!-- Spacer for balance -->
+            </div>
+
+            <!-- Pill Navigation Tabs -->
+            <div class="w-full overflow-x-auto no-scrollbar mb-6 pb-2">
+                <div class="flex space-x-3 w-max mx-auto px-2">
+                    <button onclick="openTab(1)" id="btn-tab-1" class="tab-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-sm bg-violet-600 text-white">1. Skala</button>
+                    <button onclick="openTab(2)" id="btn-tab-2" class="tab-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-sm bg-white text-slate-600 hover:bg-violet-50">2. Bangun Datar</button>
+                    <button onclick="openTab(3)" id="btn-tab-3" class="tab-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-sm bg-white text-slate-600 hover:bg-violet-50">3. Segitiga Sebangun</button>
+                    <button onclick="openTab(4)" id="btn-tab-4" class="tab-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-sm bg-white text-slate-600 hover:bg-violet-50">4. Bangun Ruang</button>
+                    <button onclick="openTab(5)" id="btn-tab-5" class="tab-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-sm bg-amber-500 text-white border-2 border-white hover:bg-amber-600"><i class="fa-solid fa-star mr-1"></i> Evaluasi</button>
+                </div>
+            </div>
+
+            <!-- Main Glass Content Container -->
+            <div class="glass-panel p-6 md:p-8 rounded-3xl w-full mb-8 relative">
+                
+                <!-- TAB 1: SKALA -->
+                <div id="tab-1" class="tab-content block">
+                    <h3 class="text-2xl font-bold text-violet-700 border-b-2 border-violet-100 pb-3 mb-5">1. Menentukan Skala pada Foto atau Gambar</h3>
+                    
+                    <!-- Prerequisite -->
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-indigo-800 flex items-center mb-1"><i class="fa-solid fa-rotate-left mr-2"></i> Ingat Kembali: Konversi Satuan Jarak</h4>
+                        <p class="text-sm text-indigo-900">Sebelum bermain dengan skala, pastikan kamu ingat tangga satuan panjang. Umumnya dari <strong>km ke cm</strong> turun 5 tangga, artinya dikali \(100.000\). Sebaliknya, <strong>cm ke km</strong> dibagi \(100.000\). <br> \(1 \text{ m} = 100 \text{ cm}\).</p>
+                    </div>
+
+                    <p class="mb-4 leading-relaxed"><strong>Skala</strong> adalah perbandingan ukuran pada gambar (atau denah/model) dengan ukuran sebenarnya. Skala selalu ditulis dalam bentuk perbandingan paling sederhana, biasanya dengan angka \(1\) di depan, misalnya \(1 : 100.000\).</p>
+                    
+                    <!-- Aturan Penting -->
+                    <div class="bg-slate-900 text-white p-5 rounded-xl border border-amber-400 mb-6 relative overflow-hidden shadow-md">
+                        <div class="absolute -right-4 -top-4 opacity-20 text-6xl text-amber-400"><i class="fa-solid fa-map"></i></div>
+                        <h4 class="font-bold text-amber-400 mb-2 font-poppins relative z-10"><i class="fa-solid fa-key mr-2"></i> Rumus Segitiga Ajaib Skala</h4>
+                        <div class="text-slate-200 text-sm relative z-10 space-y-2">
+                            <p>\( \text{Skala} = \frac{\text{Jarak pada Peta (JP)}}{\text{Jarak Sebenarnya (JS)}} \)</p>
+                            <p><strong>Tips Emas:</strong> Samakan SATUAN terlebih dahulu (biasanya jadikan <strong>cm</strong> semua) sebelum disederhanakan!</p>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi Analogi -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-6 flex flex-col md:flex-row items-center gap-4">
+                        <div class="w-full md:w-1/3 flex justify-center">
+                            <svg viewBox="0 0 100 100" class="w-24 h-24">
+                                <circle cx="30" cy="50" r="5" fill="#3b82f6"/>
+                                <circle cx="70" cy="50" r="5" fill="#ef4444"/>
+                                <line x1="35" y1="50" x2="65" y2="50" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4"/>
+                                <text x="50" y="45" font-size="10" text-anchor="middle" font-family="sans-serif">Peta: 2 cm</text>
+                                <text x="50" y="65" font-size="10" text-anchor="middle" fill="#64748b" font-family="sans-serif">Asli: 20 km</text>
+                            </svg>
+                        </div>
+                        <div class="w-full md:w-2/3">
+                            <p class="text-sm text-slate-700"><strong>Analogi Visual:</strong> Bayangkan jarak antar kota A dan B di dunia nyata adalah 20 km. Jika kamu menggambarnya di peta sepanjang 2 cm, maka setiap 1 cm di peta mewakili 10 km di dunia nyata. Ini yang disebut Skala \(1 : 1.000.000\).</p>
+                        </div>
+                    </div>
+
+                    <!-- Galeri Contoh Soal -->
+                    <div class="mt-8 mb-6">
+                        <h4 class="text-lg font-bold text-slate-800 mb-3 font-poppins"><i class="fa-solid fa-images text-emerald-500 mr-2"></i> Galeri Contoh Soal (Skala)</h4>
+                        
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 1 (Mencari Skala):</strong> Jarak dua kota adalah \(45\) km. Pada peta, jarak kedua kota tersebut digambar sepanjang \(9\) cm. Tentukan skala peta!</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400">
+                                <p class="text-emerald-800 font-semibold mb-1">Penyelesaian:</p>
+                                <p>\(JS = 45 \text{ km} = 4.500.000 \text{ cm}\). \(JP = 9 \text{ cm}\).</p>
+                                <p>\(\text{Skala} = \frac{JP}{JS} = \frac{9}{4.500.000} = \frac{1}{500.000}\). Jadi skalanya <strong>\(1 : 500.000\)</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 2 (Mencari JS):</strong> Skala peta adalah \(1 : 2.500.000\). Jika jarak kota A ke B pada peta \(4\) cm, berapa jarak sebenarnya?</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400">
+                                <p class="text-emerald-800 font-semibold mb-1">Penyelesaian:</p>
+                                <p>\(JS = JP \times \text{Angka Skala} = 4 \times 2.500.000 = 10.000.000 \text{ cm}\).</p>
+                                <p>Ubah ke km: \(10.000.000 \div 100.000 = \mathbf{100 \text{ km}}\).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 3 (Foto Diperbesar):</strong> Sebuah foto berukuran \(3 \times 4\) cm diperbesar sehingga sisi panjangnya menjadi \(20\) cm. Berapa lebar foto sekarang?</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400">
+                                <p class="text-emerald-800 font-semibold mb-1">Penyelesaian:</p>
+                                <p>Gunakan perbandingan senilai: \(\frac{\text{Panjang Baru}}{\text{Panjang Lama}} = \frac{\text{Lebar Baru}}{\text{Lebar Lama}}\)</p>
+                                <p>\(\frac{20}{4} = \frac{\text{Lebar}}{3} \rightarrow 5 = \frac{\text{Lebar}}{3} \rightarrow \text{Lebar} = 5 \times 3 = \mathbf{15 \text{ cm}}\).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Practice Section -->
+                    <div class="bg-slate-100 p-6 rounded-2xl border-2 border-dashed border-slate-300 mt-8">
+                        <h4 class="text-lg font-bold text-slate-700 mb-4 font-poppins"><i class="fa-solid fa-pen-nib mr-2 text-violet-500"></i> Uji Pemahaman: Skala</h4>
+                        
+                        <div id="q-container-1" class="space-y-4">
+                            <!-- Questions rendered by JS -->
+                        </div>
+
+                        <!-- Answer Key Section -->
+                        <div class="mt-6 border-t border-slate-300 pt-4">
+                            <p class="text-sm text-slate-600 mb-2">Masukkan kata sandi (password) dari gurumu untuk melihat kunci jawaban:</p>
+                            <div class="flex gap-2">
+                                <input type="password" id="pass-1" class="w-full md:w-1/2 px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-200" placeholder="Password...">
+                                <button onclick="checkPass(1)" class="w-full md:w-auto px-6 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg font-bold transition-colors">Buka</button>
+                            </div>
+                            <div id="ans-1" class="hidden mt-4 bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-sm">
+                                <!-- Answers rendered by JS -->
+                            </div>
+                            <p id="err-1" class="hidden text-rose-500 text-sm mt-2 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i> Password salah!</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end mt-8">
+                        <button onclick="openTab(2)" class="w-full md:w-auto px-6 py-3 bg-violet-100 hover:bg-violet-200 text-violet-700 rounded-xl font-bold transition-colors flex items-center justify-center">
+                            Lanjut: Bangun Datar Sebangun <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: BANGUN DATAR SEBANGUN -->
+                <div id="tab-2" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold text-violet-700 border-b-2 border-violet-100 pb-3 mb-5">2. Bangun-Bangun Datar yang Sebangun</h3>
+                    
+                    <p class="mb-4 leading-relaxed">Dua bangun datar dikatakan <strong>sebangun</strong> (ditulis dengan simbol \(\sim\)) jika bentuknya sama persis, walaupun ukurannya bisa berbeda (diperbesar atau diperkecil). Syarat wajib dua segiempat (atau poligon lainnya) sebangun adalah:</p>
+                    
+                    <ol class="list-decimal pl-5 mb-4 text-slate-700 space-y-2">
+                        <li><strong>Sudut-sudut yang bersesuaian sama besar.</strong></li>
+                        <li><strong>Sisi-sisi yang bersesuaian memiliki perbandingan (rasio) yang sama.</strong></li>
+                    </ol>
+
+                    <!-- Visual Illustration -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mt-4">
+                        <h4 class="font-bold text-slate-800 text-center mb-4">Ilustrasi Persegi Panjang Sebangun</h4>
+                        
+                        <div class="flex flex-col md:flex-row items-center justify-center gap-2 overflow-x-auto pb-4">
+                            <!-- Persegi Panjang Kecil -->
+                            <div class="relative flex-shrink-0">
+                                <svg viewBox="-10 0 170 120" class="w-40 h-auto">
+                                    <rect x="30" y="20" width="120" height="80" fill="#f8fafc" stroke="#10b981" stroke-width="4" stroke-dasharray="6,4"/>
+                                    <text x="90" y="12" font-family="sans-serif" font-weight="bold" font-size="14" fill="#065f46" text-anchor="middle">3 cm</text>
+                                    <text x="20" y="65" font-family="sans-serif" font-weight="bold" font-size="14" fill="#065f46" text-anchor="end">2 cm</text>
+                                    <polyline points="30,35 45,35 45,20" fill="none" stroke="#10b981" stroke-width="2"/> <!-- Sudut siku -->
+                                </svg>
+                            </div>
+
+                            <!-- Panah Transformasi -->
+                            <div class="flex flex-col items-center justify-center text-slate-500 font-bold px-2 flex-shrink-0">
+                                <span class="text-sm whitespace-nowrap mb-1">Diperbesar 2x</span>
+                                <svg viewBox="0 0 50 20" class="w-12 h-5">
+                                    <line x1="0" y1="10" x2="40" y2="10" stroke="#64748b" stroke-width="3" stroke-dasharray="4"/>
+                                    <polygon points="40,5 50,10 40,15" fill="#64748b"/>
+                                </svg>
+                            </div>
+
+                            <!-- Persegi Panjang Besar (Wider viewBox to avoid overlap) -->
+                            <div class="relative flex-shrink-0">
+                                <svg viewBox="-30 0 320 180" class="w-72 h-auto">
+                                    <rect x="40" y="20" width="240" height="140" fill="#ecfdf5" stroke="#10b981" stroke-width="4"/>
+                                    <text x="160" y="12" font-family="sans-serif" font-weight="bold" font-size="14" fill="#065f46" text-anchor="middle">6 cm (karena 3 &times; 2)</text>
+                                    
+                                    <text x="30" y="85" font-family="sans-serif" font-weight="bold" font-size="14" fill="#065f46" text-anchor="end">4 cm</text>
+                                    <text x="30" y="105" font-family="sans-serif" font-weight="bold" font-size="12" fill="#065f46" text-anchor="end">(2 &times; 2)</text>
+
+                                    <polyline points="40,40 60,40 60,20" fill="none" stroke="#10b981" stroke-width="2"/> <!-- Sudut siku -->
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-600 mt-4 text-center max-w-xl mx-auto">Kedua persegi panjang di atas <strong>sebangun</strong> karena semua sudutnya sama (\(90^\circ\)) dan perbandingan sisi yang bersesuaian bernilai sama: \(\frac{6}{3} = \frac{4}{2} = 2\).</p>
+                    </div>
+
+                    <!-- Warning -->
+                    <div class="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-xl mt-6">
+                        <h4 class="font-bold text-rose-800 flex items-center mb-1"><i class="fa-solid fa-triangle-exclamation mr-2"></i> Awas Keliru! Kongruen vs Sebangun</h4>
+                        <p class="text-sm text-rose-900"><strong>Kongruen</strong> (\(\cong\)) = Bentuk dan ukuran SAMA PERSIS (kembar identik).<br>
+                        <strong>Sebangun</strong> (\(\sim\)) = Bentuk sama, tapi ukuran BOLEH BEDA (kakak-adik).<br>
+                        <em>Catatan:</em> Persegi dan Persegi Panjang <strong>BELUM TENTU</strong> sebangun! Semua persegi pasti sebangun satu sama lain, tapi persegi panjang memiliki rasi panjang dan lebar yang tak terbatas.</p>
+                    </div>
+
+                    <!-- Kasus Khusus Trapesium -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mt-6">
+                        <h5 class="font-bold text-blue-600 mb-3"><i class="fa-solid fa-grip-lines mr-2"></i> Teori Tambahan: Trapesium Terpancung Garis Sejajar</h5>
+                        <div class="flex flex-col md:flex-row items-center gap-6">
+                            <div class="w-full md:w-1/2 flex justify-center">
+                                <svg viewBox="0 0 200 120" class="w-full max-w-xs h-auto drop-shadow-sm">
+                                    <!-- Trapesium -->
+                                    <polygon points="60,20 140,20 180,100 20,100" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+                                    <!-- Garis Sejajar Tengah -->
+                                    <line x1="40" y1="60" x2="160" y2="60" stroke="#ef4444" stroke-width="3"/>
+                                    <!-- Label Atas (a) -->
+                                    <text x="100" y="15" font-family="sans-serif" font-weight="bold" font-size="14" fill="#1e40af" text-anchor="middle">a (Atas)</text>
+                                    <!-- Label Bawah (b) -->
+                                    <text x="100" y="115" font-family="sans-serif" font-weight="bold" font-size="14" fill="#1e40af" text-anchor="middle">b (Bawah)</text>
+                                    <!-- Label Tengah (x) -->
+                                    <text x="100" y="55" font-family="sans-serif" font-weight="bold" font-size="14" fill="#b91c1c" text-anchor="middle">x (Tengah)</text>
+                                    <!-- Rasio Kiri -->
+                                    <text x="45" y="40" font-family="sans-serif" font-weight="bold" font-size="12" fill="#047857">m</text>
+                                    <text x="25" y="80" font-family="sans-serif" font-weight="bold" font-size="12" fill="#047857">n</text>
+                                </svg>
+                            </div>
+                            <div class="w-full md:w-1/2">
+                                <p class="text-sm text-slate-600 mb-3">Jika sebuah trapesium dipotong oleh garis sejajar di antaranya, panjang garis tengah (\(x\)) dapat dicari menggunakan <strong>Rumus Kali Silang</strong>:</p>
+                                <p class="text-center font-mono bg-slate-100 p-3 rounded-lg border border-slate-200 text-base">
+                                    \( x = \frac{(a \times n) + (b \times m)}{m + n} \)
+                                </p>
+                                <p class="text-xs text-slate-500 mt-2">*Kalikan sisi Atas dengan rasio bawah, ditambah sisi Bawah dikali rasio atas. Dibagi total rasio.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Galeri Contoh Soal -->
+                    <div class="mt-8 mb-6">
+                        <h4 class="text-lg font-bold text-slate-800 mb-3 font-poppins"><i class="fa-solid fa-images text-emerald-500 mr-2"></i> Galeri Contoh Soal (Bangun Datar)</h4>
+                        
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 1 (Cek Kesebangunan):</strong> Persegi panjang A ukurannya \(10 \times 15\) cm. Persegi panjang B ukurannya \(4 \times 6\) cm. Apakah keduanya sebangun?</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400">
+                                <p class="text-emerald-800 font-semibold mb-1">Penyelesaian:</p>
+                                <p>Cek perbandingan Panjang: \(\frac{15}{6} = 2,5\)</p>
+                                <p>Cek perbandingan Lebar: \(\frac{10}{4} = 2,5\)</p>
+                                <p>Karena rasionya SAMA (\(2,5\)), maka keduanya <strong>Sebangun</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 2 (Mencari Sisi):</strong> Sebuah foto diletakkan pada sehelai karton berukuran \(40 \times 50\) cm. Di sebelah kiri, kanan, dan atas foto masih tersisa karton selebar \(4\) cm. Jika foto dan karton sebangun, berapa sisa karton di bawah foto?</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400">
+                                <p class="text-emerald-800 font-semibold mb-1">Penyelesaian:</p>
+                                <p>Karton: Lebar = \(40\), Tinggi = \(50\)</p>
+                                <p>Foto: Lebar = \(40 - 4(\text{kiri}) - 4(\text{kanan}) = 32\)</p>
+                                <p>Foto: Tinggi = \(50 - 4(\text{atas}) - x(\text{bawah}) = 46 - x\)</p>
+                                <p>Perbandingan (Foto/Karton): \(\frac{32}{40} = \frac{46-x}{50} \rightarrow \frac{4}{5} = \frac{46-x}{50}\)</p>
+                                <p>\(4 \times 50 = 5 \times (46-x) \rightarrow 200 = 230 - 5x \rightarrow 5x = 30 \rightarrow x = \mathbf{6 \text{ cm}}\).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 3 (Trapesium Terpancung):</strong> Sisi sejajar atas trapesium \(8\) cm, sisi bawah \(20\) cm. Terdapat garis sejajar tengah memotong kaki dengan rasio atas : bawah = \(1 : 2\). Panjang garis tengah?</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400">
+                                <p class="text-emerald-800 font-semibold mb-1">Penyelesaian (Rumus Kali Silang):</p>
+                                <p>\(\text{Tengah} = \frac{(Atas \times BawahRasio) + (Bawah \times AtasRasio)}{TotalRasio}\)</p>
+                                <p>\(= \frac{(8 \times 2) + (20 \times 1)}{1+2} = \frac{16 + 20}{3} = \frac{36}{3} = \mathbf{12 \text{ cm}}\).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Practice Section -->
+                    <div class="bg-slate-100 p-6 rounded-2xl border-2 border-dashed border-slate-300 mt-8">
+                        <h4 class="text-lg font-bold text-slate-700 mb-4 font-poppins"><i class="fa-solid fa-pen-nib mr-2 text-violet-500"></i> Uji Pemahaman: Bangun Datar</h4>
+                        
+                        <div id="q-container-2" class="space-y-4"></div>
+
+                        <div class="mt-6 border-t border-slate-300 pt-4">
+                            <p class="text-sm text-slate-600 mb-2">Masukkan kata sandi (password) dari gurumu untuk melihat kunci jawaban:</p>
+                            <div class="flex gap-2">
+                                <input type="password" id="pass-2" class="w-full md:w-1/2 px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-200" placeholder="Password...">
+                                <button onclick="checkPass(2)" class="w-full md:w-auto px-6 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg font-bold transition-colors">Buka</button>
+                            </div>
+                            <div id="ans-2" class="hidden mt-4 bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-sm overflow-x-auto"></div>
+                            <p id="err-2" class="hidden text-rose-500 text-sm mt-2 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i> Password salah!</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end mt-8">
+                        <button onclick="openTab(3)" class="w-full md:w-auto px-6 py-3 bg-violet-100 hover:bg-violet-200 text-violet-700 rounded-xl font-bold transition-colors flex items-center justify-center">
+                            Lanjut: Segitiga Sebangun <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: SEGITIGA SEBANGUN -->
+                <div id="tab-3" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold text-violet-700 border-b-2 border-violet-100 pb-3 mb-5">3. Segitiga yang Sebangun</h3>
+                    
+                    <p class="mb-4 leading-relaxed">Khusus untuk bangun segitiga, kita tidak perlu mengecek semua sudut dan sisi. Dua segitiga sudah pasti sebangun jika memenuhi minimal salah satu dari syarat (postulat) berikut:</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100 shadow-sm flex flex-col items-center">
+                            <h5 class="font-bold text-indigo-800 text-sm mb-2 text-center">1. Sd-Sd (Sudut-Sudut)</h5>
+                            <!-- Visualisasi Sd-Sd -->
+                            <svg viewBox="0 0 100 60" class="h-24 mb-2 drop-shadow-sm">
+                                <!-- Segitiga Kecil -->
+                                <polygon points="10,50 40,50 25,20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+                                <!-- Sudut Kiri Presisi -->
+                                <path d="M 17,50 A 7,7 0 0,1 13.5,43" fill="none" stroke="#ef4444" stroke-width="2"/> 
+                                <!-- Sudut Kanan Presisi -->
+                                <path d="M 33,50 A 7,7 0 0,0 36.5,43" fill="none" stroke="#10b981" stroke-width="2"/> 
+                                
+                                <!-- Segitiga Besar -->
+                                <polygon points="50,50 95,50 72.5,5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+                                <!-- Sudut Kiri Presisi -->
+                                <path d="M 60,50 A 10,10 0 0,1 55,40" fill="none" stroke="#ef4444" stroke-width="2"/> 
+                                <!-- Sudut Kanan Presisi -->
+                                <path d="M 85,50 A 10,10 0 0,0 90,40" fill="none" stroke="#10b981" stroke-width="2"/> 
+                            </svg>
+                            <p class="text-xs text-indigo-900 text-center">Ada dua pasang sudut yang sama besar. (Otomatis sudut ke-3 juga sama).</p>
+                        </div>
+                        <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100 shadow-sm flex flex-col items-center">
+                            <h5 class="font-bold text-indigo-800 text-sm mb-2 text-center">2. S-S-S (Sisi-Sisi-Sisi)</h5>
+                            <!-- Visualisasi S-S-S -->
+                            <svg viewBox="0 0 100 60" class="h-24 mb-2 drop-shadow-sm">
+                                <!-- Segitiga Kecil -->
+                                <polygon points="10,50 30,50 10,25" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+                                <text x="20" y="58" font-size="8" fill="#581c87" font-weight="bold">3</text>
+                                <text x="2" y="38" font-size="8" fill="#581c87" font-weight="bold">4</text>
+                                <text x="22" y="35" font-size="8" fill="#581c87" font-weight="bold">5</text>
+                                
+                                <!-- Segitiga Besar -->
+                                <polygon points="50,50 80,50 50,12.5" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+                                <text x="65" y="58" font-size="8" fill="#581c87" font-weight="bold">6</text>
+                                <text x="40" y="32" font-size="8" fill="#581c87" font-weight="bold">8</text>
+                                <text x="68" y="30" font-size="8" fill="#581c87" font-weight="bold">10</text>
+                            </svg>
+                            <p class="text-xs text-indigo-900 text-center">Ketiga pasang sisinya memiliki perbandingan yang sama besar.</p>
+                        </div>
+                        <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100 shadow-sm flex flex-col items-center">
+                            <h5 class="font-bold text-indigo-800 text-sm mb-2 text-center">3. S-Sd-S (Sisi-Sudut-Sisi)</h5>
+                            <!-- Visualisasi S-Sd-S -->
+                            <svg viewBox="0 0 100 60" class="h-24 mb-2 drop-shadow-sm">
+                                <!-- Segitiga Kecil -->
+                                <polygon points="10,50 35,50 15,25" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <!-- Sudut Kiri Presisi -->
+                                <path d="M 17,50 A 7,7 0 0,1 11.5,42.5" fill="none" stroke="#ef4444" stroke-width="2"/> 
+                                <text x="22" y="58" font-size="8" fill="#92400e" font-weight="bold">4</text>
+                                <text x="5" y="38" font-size="8" fill="#92400e" font-weight="bold">5</text>
+                                
+                                <!-- Segitiga Besar -->
+                                <polygon points="45,50 82.5,50 52.5,12.5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <!-- Sudut Kiri Presisi -->
+                                <path d="M 55,50 A 10,10 0 0,1 47,38" fill="none" stroke="#ef4444" stroke-width="2"/> 
+                                <text x="63" y="58" font-size="8" fill="#92400e" font-weight="bold">8</text>
+                                <text x="38" y="32" font-size="8" fill="#92400e" font-weight="bold">10</text>
+                            </svg>
+                            <p class="text-xs text-indigo-900 text-center">Dua pasang sisi sebanding dan sudut yang mengapitnya sama besar.</p>
+                        </div>
+                    </div>
+
+                    <h4 class="font-bold text-lg text-slate-800 mb-3 font-poppins">Dua Kasus Populer Segitiga Sebangun</h4>
+
+                    <!-- Kasus 1 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-6">
+                        <h5 class="font-bold text-violet-600 mb-3"><i class="fa-solid fa-grip-lines-vertical mr-2"></i> Kasus 1: Segitiga dengan Garis Sejajar</h5>
+                        <div class="flex flex-col md:flex-row items-center gap-6">
+                            <div class="w-full md:w-1/3 flex justify-center">
+                                <svg viewBox="0 0 120 100" class="h-32 drop-shadow-sm">
+                                    <polygon points="60,10 10,90 110,90" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+                                    <!-- Garis Sejajar DE -->
+                                    <line x1="35" y1="50" x2="85" y2="50" stroke="#ef4444" stroke-width="2"/>
+                                    <!-- Tanda panah sejajar -->
+                                    <polyline points="55,47 60,50 55,53" fill="none" stroke="#ef4444" stroke-width="2"/>
+                                    <polyline points="55,87 60,90 55,93" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                    <!-- Label -->
+                                    <text x="56" y="8" font-family="sans-serif" font-size="12" fill="#1e40af">A</text>
+                                    <text x="25" y="47" font-family="sans-serif" font-size="12" fill="#b91c1c">D</text>
+                                    <text x="88" y="47" font-family="sans-serif" font-size="12" fill="#b91c1c">E</text>
+                                    <text x="2" y="95" font-family="sans-serif" font-size="12" fill="#1e40af">B</text>
+                                    <text x="112" y="95" font-family="sans-serif" font-size="12" fill="#1e40af">C</text>
+                                </svg>
+                            </div>
+                            <div class="w-full md:w-2/3">
+                                <p class="text-sm text-slate-600 mb-3">Garis sejajar DE memotong sisi AB dan AC. Segitiga kecil ADE sebangun dengan segitiga besar ABC. Gunakan dua rumus ini sesuai kebutuhan:</p>
+                                
+                                <div class="bg-indigo-50 border border-indigo-200 p-3 rounded-lg mb-2">
+                                    <p class="text-xs font-bold text-indigo-700 mb-1">A. Rumus "Atas per Total" (Jika melibatkan alas DE / BC)</p>
+                                    <p class="text-center font-mono text-sm">\( \frac{AD}{AB} = \frac{AE}{AC} = \frac{DE}{BC} \)</p>
+                                </div>
+
+                                <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-lg">
+                                    <p class="text-xs font-bold text-emerald-700 mb-1">B. Rumus "Atas per Bawah" (Khusus ruas sisi miring saja)</p>
+                                    <p class="text-center font-mono text-sm">\( \frac{AD}{DB} = \frac{AE}{EC} \)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kasus 2 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-6">
+                        <h5 class="font-bold text-violet-600 mb-3"><i class="fa-solid fa-water mr-2"></i> Kasus 2: Segitiga Siku-siku & Garis Tinggi (Rumus Air Mancur)</h5>
+                        
+                        <div class="flex flex-col md:flex-row items-center gap-6">
+                            <div class="w-full md:w-1/3 flex justify-center relative overflow-hidden">
+                                <svg viewBox="30 20 170 120" class="h-40 drop-shadow-sm w-full">
+                                    <!-- Sisi Segitiga B(50, 110), C(180, 110), A(90, 50) -->
+                                    <polygon points="50,110 180,110 90,50" fill="#f3e8ff" stroke="#a855f7" stroke-width="2"/>
+                                    <!-- Garis Tinggi AD -->
+                                    <line x1="90" y1="50" x2="90" y2="110" stroke="#10b981" stroke-width="2" stroke-dasharray="4"/>
+                                    
+                                    <!-- Tanda Siku-siku PRESISI di A(90, 50) -->
+                                    <!-- AB vector: (-40, 60), AC vector: (90, 60) -->
+                                    <!-- Calculated points for square mark: A(90,50), P1(84.5, 58.3), P2(92.8, 63.8), P3(98.3, 55.5) -->
+                                    <polygon points="90,50 84.5,58.3 92.8,63.8 98.3,55.5" fill="none" stroke="#a855f7" stroke-width="1.5"/>
+                                    
+                                    <!-- Tanda Siku-siku di D -->
+                                    <polyline points="90,100 100,100 100,110" fill="none" stroke="#10b981" stroke-width="1.5"/>
+                                    
+                                    <!-- Panah Animasi Air Mancur (Kiri) -->
+                                    <path d="M 85,55 Q 60,75 55,100" fill="none" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowred)"/>
+                                    <!-- Panah Animasi Air Mancur (Kanan) -->
+                                    <path d="M 95,55 Q 130,75 170,100" fill="none" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowblue)"/>
+                                    <!-- Panah Animasi Air Mancur (Tengah) -->
+                                    <line x1="90" y1="55" x2="90" y2="100" stroke="#10b981" stroke-width="2" marker-end="url(#arrowgreen)"/>
+
+                                    <defs>
+                                        <marker id="arrowred" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <polygon points="0,0 6,3 0,6" fill="#ef4444" />
+                                        </marker>
+                                        <marker id="arrowblue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <polygon points="0,0 6,3 0,6" fill="#3b82f6" />
+                                        </marker>
+                                        <marker id="arrowgreen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                            <polygon points="0,0 6,3 0,6" fill="#10b981" />
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Label -->
+                                    <text x="90" y="42" font-family="sans-serif" font-weight="bold" font-size="12" fill="#7e22ce" text-anchor="middle">A</text>
+                                    <text x="40" y="115" font-family="sans-serif" font-weight="bold" font-size="12" fill="#7e22ce">B</text>
+                                    <text x="185" y="115" font-family="sans-serif" font-weight="bold" font-size="12" fill="#7e22ce">C</text>
+                                    <text x="90" y="125" font-family="sans-serif" font-weight="bold" font-size="12" fill="#ef4444" text-anchor="middle">D</text>
+                                </svg>
+                            </div>
+                            <div class="w-full md:w-2/3">
+                                <p class="text-sm text-slate-600 mb-3">Jika segitiga siku-siku ABC (siku di A) ditarik garis tinggi tegak lurus ke titik D pada hipotenusa BC. Berlaku rumus <strong>pancuran air</strong> (kuadrat sisi yang memancar sama dengan hasil kali dua potongan di bawahnya):</p>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 font-mono text-sm">
+                                    <div class="bg-rose-50 p-2 text-center rounded border border-rose-200">
+                                        <p class="text-xs text-rose-600 mb-1">Mancur Kiri</p>
+                                        \( AB^2 = BD \cdot BC \)
+                                    </div>
+                                    <div class="bg-emerald-50 p-2 text-center rounded border border-emerald-200">
+                                        <p class="text-xs text-emerald-600 mb-1">Mancur Tengah</p>
+                                        \( AD^2 = DB \cdot DC \)
+                                    </div>
+                                    <div class="bg-blue-50 p-2 text-center rounded border border-blue-200">
+                                        <p class="text-xs text-blue-600 mb-1">Mancur Kanan</p>
+                                        \( AC^2 = CD \cdot CB \)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Galeri Contoh Soal -->
+                    <div class="mt-8 mb-6">
+                        <h4 class="text-lg font-bold text-slate-800 mb-3 font-poppins"><i class="fa-solid fa-images text-emerald-500 mr-2"></i> Galeri Contoh Soal (Segitiga)</h4>
+                        
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 1 (Atas per Total):</strong> Segitiga dengan garis sejajar DE memotong AB. Diketahui \(AD=4\), \(DB=2\), \(BC=9\). Berapa panjang sejajar \(DE\)?</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400">
+                                <p class="text-emerald-800 font-semibold mb-1">Penyelesaian:</p>
+                                <p>Karena melibatkan alas (DE dan BC), wajib pakai "Atas per Total".</p>
+                                <p>\(AB (\text{Total kiri}) = AD + DB = 4 + 2 = 6\).</p>
+                                <p>\(\frac{AD}{AB} = \frac{DE}{BC} \rightarrow \frac{4}{6} = \frac{DE}{9} \rightarrow 6 \times DE = 36 \rightarrow DE = \mathbf{6}\).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 2 (Bayangan Lampu):</strong> Sebuah tiang bendera tingginya \(6\) m mempunyai bayangan \(8\) m. Pada saat yang sama, sebatang pohon mempunyai bayangan \(12\) m. Tinggi pohon adalah?</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400 flex flex-col md:flex-row gap-4 items-center">
+                                <div class="flex-grow">
+                                    <p class="text-emerald-800 font-semibold mb-1">Penyelesaian:</p>
+                                    <p>\(\frac{\text{Tinggi Pohon}}{\text{Tinggi Tiang}} = \frac{\text{Bayangan Pohon}}{\text{Bayangan Tiang}}\)</p>
+                                    <p>\(\frac{T}{6} = \frac{12}{8} \rightarrow 8T = 72 \rightarrow T = \mathbf{9 \text{ m}}\).</p>
+                                </div>
+                                <svg viewBox="0 0 100 60" class="w-24 h-16 bg-white rounded border border-emerald-200 p-1">
+                                    <polygon points="10,50 30,50 10,20" fill="none" stroke="#ef4444" stroke-width="2"/>
+                                    <polygon points="50,50 90,50 50,10" fill="none" stroke="#10b981" stroke-width="2"/>
+                                    <text x="20" y="58" font-size="8">8</text>
+                                    <text x="2" y="35" font-size="8">6</text>
+                                    <text x="70" y="58" font-size="8">12</text>
+                                    <text x="40" y="30" font-size="8">T?</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 3 (Air Mancur Kiri):</strong> Segitiga siku-siku ABC dipotong garis tinggi AD. Diketahui \(BD = 4\) cm dan \(DC = 5\) cm. Hitung panjang sisi miring kecil \(AB\)!</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400">
+                                <p class="text-emerald-800 font-semibold mb-1">Penyelesaian (Mancur Kiri):</p>
+                                <p>Cari alas total (BC) dulu: \(BC = BD + DC = 4 + 5 = 9\) cm.</p>
+                                <p>\(AB^2 = BD \times BC \rightarrow AB^2 = 4 \times 9 = 36\).</p>
+                                <p>\(AB = \sqrt{36} = \mathbf{6 \text{ cm}}\).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Practice Section -->
+                    <div class="bg-slate-100 p-6 rounded-2xl border-2 border-dashed border-slate-300 mt-8">
+                        <h4 class="text-lg font-bold text-slate-700 mb-4 font-poppins"><i class="fa-solid fa-pen-nib mr-2 text-violet-500"></i> Uji Pemahaman: Segitiga</h4>
+                        
+                        <div id="q-container-3" class="space-y-4"></div>
+
+                        <div class="mt-6 border-t border-slate-300 pt-4">
+                            <p class="text-sm text-slate-600 mb-2">Masukkan password untuk melihat pembahasan:</p>
+                            <div class="flex gap-2">
+                                <input type="password" id="pass-3" class="w-full md:w-1/2 px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-200" placeholder="Password...">
+                                <button onclick="checkPass(3)" class="w-full md:w-auto px-6 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg font-bold transition-colors">Buka</button>
+                            </div>
+                            <div id="ans-3" class="hidden mt-4 bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-sm overflow-x-auto"></div>
+                            <p id="err-3" class="hidden text-rose-500 text-sm mt-2 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i> Password salah!</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end mt-8">
+                        <button onclick="openTab(4)" class="w-full md:w-auto px-6 py-3 bg-violet-100 hover:bg-violet-200 text-violet-700 rounded-xl font-bold transition-colors flex items-center justify-center">
+                            Lanjut: Bangun Ruang Sebangun <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 4: BANGUN RUANG SEBANGUN -->
+                <div id="tab-4" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold text-violet-700 border-b-2 border-violet-100 pb-3 mb-5">4. Bangun Ruang yang Sebangun</h3>
+                    
+                    <p class="mb-4 leading-relaxed">Konsep kesebangunan juga berlaku untuk bangun ruang (3 Dimensi) seperti kubus, balok, bola, tabung, dll. Jika bangun ruang A dan B sebangun dengan rasio panjang sisi \(a : b\), maka berlaku aturan ajaib kenaikan dimensi:</p>
+
+                    <!-- Aturan Dimensi -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl border border-blue-400 mb-6 shadow-md">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <h5 class="text-blue-400 font-bold mb-2">Dimensi 1 (Panjang/Jari-jari)</h5>
+                                <p class="text-xl font-mono bg-slate-800 py-2 rounded">\( a : b \)</p>
+                            </div>
+                            <div class="text-center relative">
+                                <div class="hidden md:block absolute top-6 -left-3 text-slate-500"><i class="fa-solid fa-arrow-right"></i></div>
+                                <h5 class="text-amber-400 font-bold mb-2">Dimensi 2 (Luas Permukaan)</h5>
+                                <p class="text-xl font-mono bg-slate-800 py-2 rounded">\( a^2 : b^2 \)</p>
+                            </div>
+                            <div class="text-center relative">
+                                <div class="hidden md:block absolute top-6 -left-3 text-slate-500"><i class="fa-solid fa-arrow-right"></i></div>
+                                <h5 class="text-emerald-400 font-bold mb-2">Dimensi 3 (Volume/Isi)</h5>
+                                <p class="text-xl font-mono bg-slate-800 py-2 rounded">\( a^3 : b^3 \)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl mb-6 shadow-sm flex flex-col md:flex-row items-center gap-6 overflow-x-auto">
+                        <div class="w-full md:w-1/2 flex justify-center min-w-[200px]">
+                            <!-- Visualisasi 3D Kubus (ViewBox diperbesar menjadi 140 agar tidak terpotong) -->
+                            <svg viewBox="0 0 160 140" class="w-full max-w-[220px] h-auto drop-shadow-md">
+                                <!-- Kubus Kecil (sisi 1) -->
+                                <g transform="translate(10, 50)">
+                                    <!-- Depan -->
+                                    <rect x="0" y="20" width="20" height="20" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+                                    <!-- Atas -->
+                                    <polygon points="0,20 10,10 30,10 20,20" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+                                    <!-- Kanan -->
+                                    <polygon points="20,20 30,10 30,30 20,40" fill="#60a5fa" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+                                    <text x="15" y="55" font-size="10" fill="#1e3a8a" font-weight="bold" text-anchor="middle">1 cm</text>
+                                </g>
+                                
+                                <!-- Kubus Besar (sisi 2) -->
+                                <g transform="translate(70, 30)">
+                                    <!-- Depan -->
+                                    <rect x="0" y="20" width="40" height="40" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+                                    <!-- Atas -->
+                                    <polygon points="0,20 20,0 60,0 40,20" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+                                    <!-- Kanan -->
+                                    <polygon points="40,20 60,0 60,40 40,60" fill="#60a5fa" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+                                    <text x="30" y="75" font-size="10" fill="#1e3a8a" font-weight="bold" text-anchor="middle">2 cm (Diperbesar 2x)</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <h4 class="font-bold text-blue-800 flex items-center mb-2"><i class="fa-solid fa-cube mr-2"></i> Visualisasi Kubus</h4>
+                            <p class="text-sm text-blue-900 leading-relaxed">Jika panjang rusuk kubus diperbesar 2x lipat (rasio \(1 : 2\)):<br>
+                            - <strong>Luas Kertas Kado (2D):</strong> akan menjadi \(2^2 = \mathbf{4 \times}\) lipat lebih besar.<br>
+                            - <strong>Isi Air (3D):</strong> akan menjadi \(2^3 = \mathbf{8 \times}\) lipat lebih banyak!</p>
+                        </div>
+                    </div>
+
+                    <!-- Galeri Contoh Soal -->
+                    <div class="mt-8 mb-6">
+                        <h4 class="text-lg font-bold text-slate-800 mb-3 font-poppins"><i class="fa-solid fa-images text-emerald-500 mr-2"></i> Galeri Contoh Soal (Bangun Ruang)</h4>
+                        
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 1 (Rasio Volume):</strong> Dua bola basket A dan B memiliki perbandingan jari-jari \(2 : 3\). Tentukan perbandingan volumenya!</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400">
+                                <p class="text-emerald-800 font-semibold mb-1">Penyelesaian:</p>
+                                <p>Rasio jari-jari (1D) = \(2 : 3\)</p>
+                                <p>Volume adalah bangun 3 Dimensi, maka rasionya dipangkat 3.</p>
+                                <p>\(\text{Rasio Volume} = 2^3 : 3^3 = \mathbf{8 : 27}\).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 mb-3 overflow-x-auto shadow-sm">
+                            <p class="text-sm text-slate-700 mb-2"><strong>Contoh 2 (Mencari Luas):</strong> Dua tabung sebangun. Tabung kecil tingginya \(5\) cm dan luas permukaannya \(100\) cm&sup2;. Jika tabung besar tingginya \(10\) cm, berapa luas permukaannya?</p>
+                            <div class="bg-emerald-50/50 p-3 rounded-lg text-sm border-l-2 border-emerald-400">
+                                <p class="text-emerald-800 font-semibold mb-1">Penyelesaian:</p>
+                                <p>Rasio tinggi (1D) = \(5 : 10\), disederhanakan menjadi \(1 : 2\).</p>
+                                <p>Rasio luas (2D) = \(1^2 : 2^2 = 1 : 4\).</p>
+                                <p>Luas Tabung Besar = \(4 \times \text{Luas Kecil} = 4 \times 100 = \mathbf{400 \text{ cm}^2}\).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Practice Section -->
+                    <div class="bg-slate-100 p-6 rounded-2xl border-2 border-dashed border-slate-300 mt-8">
+                        <h4 class="text-lg font-bold text-slate-700 mb-4 font-poppins"><i class="fa-solid fa-pen-nib mr-2 text-violet-500"></i> Uji Pemahaman: Bangun Ruang</h4>
+                        
+                        <div id="q-container-4" class="space-y-4"></div>
+
+                        <div class="mt-6 border-t border-slate-300 pt-4">
+                            <p class="text-sm text-slate-600 mb-2">Masukkan password untuk melihat pembahasan:</p>
+                            <div class="flex gap-2">
+                                <input type="password" id="pass-4" class="w-full md:w-1/2 px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-200" placeholder="Password...">
+                                <button onclick="checkPass(4)" class="w-full md:w-auto px-6 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg font-bold transition-colors">Buka</button>
+                            </div>
+                            <div id="ans-4" class="hidden mt-4 bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-sm overflow-x-auto"></div>
+                            <p id="err-4" class="hidden text-rose-500 text-sm mt-2 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i> Password salah!</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end mt-8">
+                        <button onclick="openTab(5)" class="w-full md:w-auto px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold transition-colors flex items-center justify-center shadow-[0_5px_15px_-5px_rgba(245,158,11,0.6)]">
+                            Lanjut: Uji Sumatif Bab 3 <i class="fa-solid fa-flag-checkered ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 5: EVALUASI SUMATIF -->
+                <div id="tab-5" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold text-amber-600 border-b-2 border-amber-200 pb-3 mb-5"><i class="fa-solid fa-trophy mr-2"></i> Evaluasi Sumatif: Kesebangunan</h3>
+                    
+                    <p class="mb-6 text-slate-700">Kerjakan 25 soal pilihan ganda berikut untuk menguji pemahamanmu tentang seluruh bab Kesebangunan. Nilai akan otomatis keluar di akhir pengerjaan.</p>
+                    
+                    <div id="summative-container" class="space-y-6">
+                        <!-- Summative questions rendered by JS -->
+                    </div>
+
+                    <div class="mt-10 flex justify-center pb-8">
+                        <button onclick="submitSummative()" class="w-full md:w-1/2 px-8 py-4 bg-amber-500 hover:bg-amber-600 text-white rounded-full font-bold text-lg shadow-lg transition-all transform hover:scale-105">
+                            Kumpulkan & Lihat Nilai
+                        </button>
+                    </div>
+
+                    <!-- Result Panel -->
+                    <div id="summative-result" class="hidden mt-8 bg-slate-900 text-white p-8 rounded-2xl text-center border-4 border-amber-400 relative overflow-hidden shadow-2xl">
+                        <div class="absolute inset-0 opacity-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-award text-9xl"></i>
+                        </div>
+                        <h4 class="text-3xl font-bold text-amber-400 mb-2 relative z-10 font-poppins">NILAI KAMU</h4>
+                        <div class="text-7xl font-black text-white mb-4 relative z-10" id="final-score">100</div>
+                        <p class="text-slate-300 mb-6 relative z-10" id="score-msg">Luar biasa! Pemahamanmu sangat solid.</p>
+                        
+                        <div class="mt-4 border-t border-slate-700 pt-6 relative z-10 text-left">
+                            <h5 class="font-bold text-amber-400 mb-4"><i class="fa-solid fa-list-check mr-2"></i> Kunci Jawaban Lengkap:</h5>
+                            <div id="summative-discussion" class="space-y-4 text-sm text-slate-200 overflow-x-auto">
+                                <!-- Discussion rendered here -->
+                            </div>
+                        </div>
+
+                        <!-- Back to Home Button at bottom -->
+                        <div class="mt-8 flex justify-center relative z-10">
+                            <button onclick="goHome()" class="px-8 py-3 bg-white text-slate-900 hover:bg-slate-200 rounded-full font-bold transition-colors flex items-center">
+                                <i class="fa-solid fa-house mr-2"></i> Kembali ke Beranda
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+        </div>
+        
+        <!-- FOOTER -->
+        <footer class="mt-auto py-6 text-center z-10">
+            <p class="text-slate-400 font-poppins font-bold text-sm tracking-wide">
+                Mr. Surya Chandra, S.Pd., M.Pd.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Data Soal Uji Pemahaman per Tab (10 soal per tab) - Dengan tambahan Gambar (img)
+        const qData = {
+            1: [
+                { q: "Jarak kota A dan B di peta adalah \\(5\\) cm. Skala peta \\(1 : 1.200.000\\). Jarak sebenarnya adalah...", img: `<div class="flex justify-center mb-3"><svg viewBox="0 0 100 40" class="h-12"><path d="M10,20 Q30,5 50,20 T90,20" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4"/><circle cx="10" cy="20" r="4" fill="#3b82f6"/><circle cx="90" cy="20" r="4" fill="#ef4444"/><text x="50" y="12" font-size="10" text-anchor="middle" font-weight="bold">5 cm</text></svg></div>`, opts: ["\\(6\\) km", "\\(60\\) km", "\\(600\\) km", "\\(6.000\\) km"], ans: "b", discuss: "\\(JS = 5 \\times 1.200.000 = 6.000.000\\) cm = \\(60\\) km." },
+                { q: "Tinggi suatu gedung sebenarnya \\(45\\) meter digambar setinggi \\(9\\) cm. Skala gambar tersebut adalah...", opts: ["\\(1 : 5\\)", "\\(1 : 50\\)", "\\(1 : 500\\)", "\\(1 : 5.000\\)"], ans: "c", discuss: "\\(JS = 45\\) m = \\(4500\\) cm. \\(Skala = 9 / 4500 = 1 : 500\\)." },
+                { q: "Sebuah denah rumah menggunakan skala \\(1 : 200\\). Jika panjang kamar tidur di denah \\(2,5\\) cm, panjang sebenarnya adalah...", opts: ["\\(5\\) m", "\\(50\\) m", "\\(500\\) m", "\\(5.000\\) m"], ans: "a", discuss: "\\(JS = 2,5 \\times 200 = 500\\) cm = \\(5\\) m." },
+                { q: "Jarak sebenarnya \\(120\\) km. Jika skala peta \\(1 : 400.000\\), jarak pada peta adalah...", opts: ["\\(3\\) cm", "\\(30\\) cm", "\\(4\\) cm", "\\(40\\) cm"], ans: "b", discuss: "\\(JS = 12.000.000\\) cm. \\(JP = 12.000.000 / 400.000 = 30\\) cm." },
+                { q: "Foto berukuran \\(4 \\times 6\\) cm diperbesar sehingga panjangnya (sisi terpanjang) menjadi \\(18\\) cm. Lebar foto menjadi...", opts: ["\\(9\\) cm", "\\(10\\) cm", "\\(12\\) cm", "\\(16\\) cm"], ans: "c", discuss: "\\( \\frac{18}{6} = \\frac{Lebar}{4} \\rightarrow 3 = \\frac{L}{4} \\rightarrow L = 12\\) cm." },
+                { q: "Model pesawat panjangnya \\(40\\) cm dan lebar \\(32\\) cm. Jika panjang sebenarnya \\(30\\) meter, lebar pesawat sebenarnya adalah...", opts: ["\\(20\\) m", "\\(24\\) m", "\\(30\\) m", "\\(32\\) m"], ans: "b", discuss: "\\( \\frac{40}{30} = \\frac{32}{LebarAsli} \\rightarrow 40L = 960 \\rightarrow L = 24\\) meter." },
+                { q: "Sebuah peta dibuat sedemikian sehingga \\(2\\) cm mewakili \\(15\\) km. Skala peta itu adalah...", opts: ["\\(1 : 75.000\\)", "\\(1 : 150.000\\)", "\\(1 : 750.000\\)", "\\(1 : 1.500.000\\)"], ans: "c", discuss: "\\(15\\) km = \\(1.500.000\\) cm. \\(Skala = 2 / 1.500.000 = 1 : 750.000\\)." },
+                { q: "Tinggi pintu rumah pada maket adalah \\(4\\) cm. Skala maket \\(1 : 50\\). Tinggi pintu sebenarnya adalah...", opts: ["\\(1\\) m", "\\(1,5\\) m", "\\(2\\) m", "\\(2,5\\) m"], ans: "c", discuss: "\\(JS = 4 \\times 50 = 200\\) cm = \\(2\\) m." },
+                { q: "(HOTS) Luas suatu lahan pada denah berskala \\(1 : 1.000\\) adalah \\(12\\) cm\\(^2\\). Luas lahan sebenarnya adalah...", opts: ["\\(1.200\\) m\\(^2\\)", "\\(12.000\\) m\\(^2\\)", "\\(120.000\\) m\\(^2\\)", "\\(1.200.000\\) m\\(^2\\)"], ans: "a", discuss: "Karena LUAS (2 Dimensi), skalanya harus dikuadratkan! \\(LuasAsli = 12 \\times (1.000)^2 = 12 \\times 1.000.000 = 12.000.000\\) cm\\(^2\\). Ubah ke m\\(^2\\) (dibagi \\(10.000\\)) = \\(1.200\\) m\\(^2\\)." },
+                { q: "(HOTS) Pada peta berskala \\(1 : 250.000\\), sebuah persegi memiliki sisi \\(4\\) cm. Keliling persegi tersebut pada ukuran sebenarnya adalah...", opts: ["\\(10\\) km", "\\(20\\) km", "\\(30\\) km", "\\(40\\) km"], ans: "d", discuss: "Keliling peta = \\(4 \\times 4 = 16\\) cm. Keliling asli = \\(16 \\times 250.000 = 4.000.000\\) cm = \\(40\\) km. (Keliling itu 1D, jadi dikali skala biasa, bukan kuadrat)." }
+            ],
+            2: [
+                { q: "Syarat dua bangun datar dikatakan sebangun adalah...", opts: ["Sudut bersesuaian sama, sisi bersesuaian sama", "Sudut bersesuaian beda, sisi sebanding", "Sudut bersesuaian sama, sisi sebanding", "Luas dan kelilingnya sama"], ans: "c", discuss: "Syarat mutlak: Sudut bersesuaian sama besar DAN perbandingan sisi-sisi bersesuaian sama nilainya (sebanding)." },
+                { q: "Pasangan bangun datar berikut yang PASTI sebangun adalah...", opts: ["Dua buah persegi panjang", "Dua buah belah ketupat", "Dua buah persegi", "Dua buah segitiga sama kaki"], ans: "c", discuss: "Semua persegi pasti sebangun karena sudutnya pasti \\(90^\\circ\\) semua dan rasionya pasti sisi banding sisi." },
+                { q: "Persegi panjang A berukuran \\(12 \\times 8\\). Persegi panjang B sebangun dengan A. Jika panjang B = \\(18\\), lebarnya adalah...", img: `<div class="flex justify-center gap-4 mb-3 items-center"><svg viewBox="0 0 60 40" class="h-12"><rect x="2" y="2" width="56" height="36" fill="#f8fafc" stroke="#3b82f6" stroke-width="2"/><text x="30" y="15" font-size="10" text-anchor="middle">12</text><text x="10" y="25" font-size="10">8</text></svg> <i class="fa-solid fa-arrow-right text-slate-300"></i> <svg viewBox="0 0 90 60" class="h-16"><rect x="2" y="2" width="86" height="56" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/><text x="45" y="15" font-size="10" text-anchor="middle">18</text><text x="10" y="35" font-size="10" fill="#ef4444" font-weight="bold">L?</text></svg></div>`, opts: ["\\(10\\)", "\\(12\\)", "\\(14\\)", "\\(16\\)"], ans: "b", discuss: "\\( \\frac{18}{12} = \\frac{Lebar}{8} \\rightarrow 1,5 = \\frac{L}{8} \\rightarrow L = 12\\)." },
+                { q: "Foto berukuran alas \\(20\\) cm dan tinggi \\(30\\) cm ditempel pada karton. Sisa karton kiri, kanan, atas masing-masing \\(3\\) cm. Jika foto dan karton sebangun, sisa bawah adalah...", opts: ["\\(3\\) cm", "\\(4\\) cm", "\\(5\\) cm", "\\(6\\) cm"], ans: "d", discuss: "Lebar karton = \\(20+3+3=26\\). Tinggi karton = \\(30+3+x = 33+x\\). Rasio: \\( \\frac{20}{26} = \\frac{30}{33+x} \\rightarrow \\frac{10}{13} = \\frac{30}{33+x} \\rightarrow 13 \\times 30 = 10(33+x) \\rightarrow 390 = 330 + 10x \\rightarrow 60 = 10x \\rightarrow x = 6\\)." },
+                { q: "Trapesium sama kaki A bersisi sejajar \\(6\\) dan \\(10\\), kaki \\(4\\). Trapesium B sebangun dengan A, memiliki kaki \\(6\\). Sisi sejajar terpanjang trapesium B?", opts: ["\\(12\\)", "\\(15\\)", "\\(18\\)", "\\(20\\)"], ans: "b", discuss: "Rasio perbesaran = Kaki B / Kaki A = \\(6 / 4 = 1,5\\). Sisi terpanjang B = \\(10 \\times 1,5 = 15\\)." },
+                { q: "Trapesium dipotong garis sejajar tengah PQ. Atas \\(AB=10\\), Bawah \\(DC=20\\). Rasio batas potong kiri \\(AP : PD = 2 : 3\\). Panjang PQ adalah...", img: `<div class="flex justify-center mb-3"><svg viewBox="0 0 150 90" class="h-20"><polygon points="40,10 110,10 140,80 10,80" fill="#f8fafc" stroke="#10b981" stroke-width="2"/><line x1="22" y1="38" x2="122" y2="38" stroke="#ef4444" stroke-width="2"/><text x="75" y="34" font-size="12" font-family="sans-serif" font-weight="bold" fill="#ef4444" text-anchor="middle">PQ = ?</text><text x="75" y="24" font-size="10" font-family="sans-serif" text-anchor="middle">10 (AB)</text><text x="75" y="75" font-size="10" font-family="sans-serif" text-anchor="middle">20 (DC)</text><text x="15" y="28" font-size="12" font-weight="bold" fill="#10b981">2</text><text x="5" y="65" font-size="12" font-weight="bold" fill="#10b981">3</text></svg></div>`, opts: ["\\(12\\)", "\\(14\\)", "\\(15\\)", "\\(16\\)"], ans: "b", discuss: "Rumus silang: \\( \\frac{(10 \\times 3) + (20 \\times 2)}{2+3} = \\frac{30 + 40}{5} = \\frac{70}{5} = 14\\)." },
+                { q: "Sebuah bingkai foto berukuran luar \\(40 \\times 60\\) cm. Lebar kayu bingkai tersebut seragam \\(x\\) cm. Jika lubang bingkai sebangun dengan bagian luar, maka nilai \\(x\\)...", opts: ["Bingkai pasti tidak sebangun", "\\(2\\) cm", "\\(4\\) cm", "\\(5\\) cm"], ans: "a", discuss: "Jika lebar kayu seragam di keempat sisi, panjang lubang = \\(60-2x\\), lebar lubang = \\(40-2x\\). \\( \\frac{60}{40} \\neq \\frac{60-2x}{40-2x} \\) kecuali \\(x=0\\). Jadi mustahil sebangun jika lebarnya sama semua!" },
+                { q: "Dua belah ketupat dikatakan sebangun jika...", opts: ["Panjang sisinya sama", "Salah satu sudutnya sama", "Diagonalnya sama", "Luasnya sama"], ans: "b", discuss: "Belah ketupat sudah pasti sebanding sisinya (semua sisi sama). Syarat tersisa tinggal sudutnya. Jika 1 sudut sama, sisa sudut pasti menyesuaikan sama." },
+                { q: "(HOTS) Karton \\(30 \\times 40\\) cm. Foto di dalamnya. Sisa kiri, kanan, atas \\(3\\) cm. Sebangun. Berapa luas bagian karton yang tidak tertutup foto?", opts: ["\\(288\\) cm\\(^2\\)", "\\(384\\) cm\\(^2\\)", "\\(432\\) cm\\(^2\\)", "\\(528\\) cm\\(^2\\)"], ans: "c", discuss: "Lebar foto = \\(30-3-3=24\\). Rasio Foto/Karton = \\(24/30 = 4/5\\). Tinggi foto = \\(4/5 \\times 40 = 32\\). Luas Foto = \\(24 \\times 32 = 768\\). Luas Karton = \\(1200\\). Sisa = \\(1200 - 768 = 432\\) cm\\(^2\\)." },
+                { q: "(HOTS) Trapesium sebangun. Trapesium I sisi sejajarnya \\(a\\) dan \\(b\\). Trapesium II sisi sejajarnya \\(c\\) dan \\(d\\). Jika Luas II adalah 9 kali Luas I, rasio kelilingnya adalah...", opts: ["\\(1 : 9\\)", "\\(1 : 3\\)", "\\(3 : 1\\)", "\\(9 : 1\\)"], ans: "b", discuss: "Luas (2D) rasionya \\(1 : 9\\). Berarti rasio 1D (sisi, keliling) adalah akarnya yaitu \\( \\sqrt{1} : \\sqrt{9} = 1 : 3\\)." }
+            ],
+            3: [
+                { q: "Diketahui \u25B3ABC \u223C \u25B3DEF. Jika \u2220A = \\(55^\\circ\\) dan \u2220F = \\(65^\\circ\\), maka besar \u2220B adalah...", opts: ["\\(55^\\circ\\)", "\\(60^\\circ\\)", "\\(65^\\circ\\)", "\\(70^\\circ\\)"], ans: "b", discuss: "Segitiga total \\(180^\\circ\\). \u2220C sama dengan \u2220F = \\(65^\\circ\\). Maka \u2220B = \\(180 - (55+65) = 180 - 120 = 60^\\circ\\)." },
+                { q: "Segitiga dipotong garis sejajar. Diketahui \\(AD=6\\), \\(DB=3\\), dan sisi miring kanan atas \\(AE=8\\). Nilai sisi miring kanan bawah \\(EC\\) = ...", img: `<div class="flex justify-center mb-3"><svg viewBox="0 0 100 80" class="h-20"><polygon points="50,10 10,70 90,70" fill="#f8fafc" stroke="#3b82f6" stroke-width="2"/><line x1="23" y1="50" x2="77" y2="50" stroke="#ef4444" stroke-width="2"/><text x="25" y="35" font-size="10">6</text><text x="10" y="62" font-size="10">3</text><text x="70" y="35" font-size="10">8</text><text x="85" y="62" font-size="10" fill="#ef4444" font-weight="bold">EC?</text></svg></div>`, opts: ["\\(2\\)", "\\(3\\)", "\\(4\\)", "\\(5\\)"], ans: "c", discuss: "Pakai rumus Atas per Bawah (samping): \\( \\frac{AD}{DB} = \\frac{AE}{EC} \\rightarrow \\frac{6}{3} = \\frac{8}{EC} \\rightarrow 2 = \\frac{8}{EC} \\rightarrow EC = 4\\)." },
+                { q: "Segitiga bergaris sejajar tengah \\(DE\\). Jika \\(AD=2\\), total sisi miring kiri \\(AB=6\\), dan alas sejajar besar \\(BC=12\\). Panjang garis sejajar kecil \\(DE\\) = ...", opts: ["\\(2\\)", "\\(3\\)", "\\(4\\)", "\\(6\\)"], ans: "c", discuss: "Karena ditanya garis sejajar tengah (alas), pakai Atas per Total: \\( \\frac{AD}{AB} = \\frac{DE}{BC} \\rightarrow \\frac{2}{6} = \\frac{DE}{12} \\rightarrow \\frac{1}{3} = \\frac{DE}{12} \\rightarrow DE = 4\\)." },
+                { q: "Tongkat 2 meter bayangannya 3 meter. Pohon bayangannya 15 meter. Tinggi pohon?", opts: ["\\(8\\) m", "\\(10\\) m", "\\(12\\) m", "\\(15\\) m"], ans: "b", discuss: "\\( \\frac{T}{2} = \\frac{15}{3} \\rightarrow T = 2 \\times 5 = 10\\) meter." },
+                { q: "Segitiga siku-siku ABC (siku di A), ditarik garis tinggi AD. Mancur tengah: \\(BD=9\\), \\(DC=16\\). Panjang garis tinggi \\(AD\\) = ...", opts: ["\\(10\\)", "\\(12\\)", "\\(15\\)", "\\(25\\)"], ans: "b", discuss: "\\(AD^2 = BD \\times DC = 9 \\times 16 = 144\\). \\(AD = \\sqrt{144} = 12\\)." },
+                { q: "Melanjutkan soal sebelumnya (siku di A, \\(BD=9\\), \\(DC=16\\)). Panjang sisi miring besar \\(BC\\) dan sisi tegak \\(AB\\) adalah...", opts: ["\\(BC=25, AB=15\\)", "\\(BC=25, AB=20\\)", "\\(BC=20, AB=15\\)", "\\(BC=25, AB=12\\)"], ans: "a", discuss: "\\(BC = 9+16 = 25\\). Mancur Kiri: \\(AB^2 = BD \\times BC = 9 \\times 25 = 225\\). \\(AB = \\sqrt{225} = 15\\)." },
+                { q: "Dua segitiga sebangun mempunyai perbandingan alas \\(3 : 4\\). Jika luas segitiga kecil \\(18\\) cm\\(^2\\), luas segitiga besar adalah...", opts: ["\\(24\\) cm\\(^2\\)", "\\(32\\) cm\\(^2\\)", "\\(48\\) cm\\(^2\\)", "\\(54\\) cm\\(^2\\)"], ans: "b", discuss: "Rasio sisi \\(3 : 4\\). Rasio luas = \\(3^2 : 4^2 = 9 : 16\\). \\(Luas Besar = (16/9) \\times 18 = 32\\)." },
+                { q: "Garis tinggi pada segitiga siku-siku membagi hipotenusa menjadi \\(p\\) dan \\(q\\). Rumus yang benar adalah...", opts: ["\\(tinggi = p+q\\)", "\\(tinggi^2 = p^2 + q^2\\)", "\\(tinggi^2 = p \\times q\\)", "\\(tinggi = p \\times q\\)"], ans: "c", discuss: "Ini adalah rumus Air Mancur Tengah: kuadrat garis tinggi = perkalian dua ruas hipotenusa." },
+                { q: "(HOTS) Seseorang dengan tinggi \\(1,5\\) m berjalan menjauhi tiang lampu. Saat jaraknya \\(4\\) m dari tiang, bayangannya \\(2\\) m. Tinggi tiang lampu?", opts: ["\\(3\\) m", "\\(4\\) m", "\\(4,5\\) m", "\\(5\\) m"], ans: "c", discuss: "Jarak total dari lampu ke ujung bayangan = \\(4 + 2 = 6\\). \\( \\frac{Tiang}{1,5} = \\frac{6}{2} \\rightarrow Tiang = 1,5 \\times 3 = 4,5\\) m." },
+                { q: "(HOTS) Segitiga siku-siku dengan sisi penyiku \\(6\\) dan \\(8\\). Berapa panjang garis tinggi terpendek yang memotong sisi miring?", opts: ["\\(2,4\\)", "\\(3,6\\)", "\\(4,8\\)", "\\(5,2\\)"], ans: "c", discuss: "Hipotenusa = \\( \\sqrt{6^2+8^2} = 10\\). Luas = \\( (6 \\times 8)/2 = 24\\). Dengan alas miring: \\( (10 \\times T)/2 = 24 \\rightarrow 5T = 24 \\rightarrow T = 4,8\\)." }
+            ],
+            4: [
+                { q: "Dua kubus memiliki rasio rusuk \\(1 : 3\\). Rasio volumenya adalah...", opts: ["\\(1 : 3\\)", "\\(1 : 6\\)", "\\(1 : 9\\)", "\\(1 : 27\\)"], ans: "d", discuss: "Volume = 3 Dimensi, maka pangkat 3. \\(1^3 : 3^3 = 1 : 27\\)." },
+                { q: "Rasio luas permukaan dua bola sebangun adalah \\(4 : 25\\). Rasio jari-jarinya adalah...", opts: ["\\(2 : 5\\)", "\\(4 : 25\\)", "\\(8 : 125\\)", "\\(16 : 625\\)"], ans: "a", discuss: "Luas (2D) diakar pangkat 2 untuk ke 1D. \\( \\sqrt{4} : \\sqrt{25} = 2 : 5\\)." },
+                { q: "Kerucut A volumenya \\(20\\) cm\\(^3\\). Kerucut B sebangun dengan A dan tingginya 2 kali lipat tinggi A. Volume kerucut B?", opts: ["\\(40\\)", "\\(80\\)", "\\(120\\)", "\\(160\\)"], ans: "d", discuss: "Rasio 1D = \\(1 : 2\\). Rasio Vol = \\(1^3 : 2^3 = 1 : 8\\). Vol B = \\(8 \\times 20 = 160\\)." },
+                { q: "Sebuah miniatur gedung volumenya \\(8\\) cm\\(^3\\). Jika skala miniatur \\(1 : 100\\), volume gedung asli adalah...", opts: ["\\(800\\) cm\\(^3\\)", "\\(80.000\\) cm\\(^3\\)", "\\(8.000.000\\) cm\\(^3\\)", "\\(8.000.000.000\\) cm\\(^3\\)"], ans: "d", discuss: "Karena Volume, pengali skalanya harus pangkat 3. \\(8 \\times (100)^3 = 8 \\times 1.000.000.000 = 8.000.000.000\\) cm\\(^3\\) (atau \\(8\\) meter kubik)." },
+                { q: "Tabung kecil butuh cat 2 kaleng untuk mengecat luarnya. Tabung besar sebangun dengan jari-jari 3x lebih panjang. Butuh berapa kaleng?", opts: ["\\(6\\) kaleng", "\\(8\\) kaleng", "\\(9\\) kaleng", "\\(18\\) kaleng"], ans: "d", discuss: "Cat = Luas Permukaan (2D). Rasio \\(1 : 3\\) menjadi \\(1^2 : 3^2 = 1 : 9\\). Kebutuhan cat = \\(9 \\times 2 = 18\\) kaleng." },
+                { q: "Dua limas sebangun rasio volumenya \\(64 : 125\\). Rasio luas alasnya adalah...", opts: ["\\(4 : 5\\)", "\\(8 : 25\\)", "\\(16 : 25\\)", "\\(32 : 125\\)"], ans: "c", discuss: "1D (akar pangkat 3 dari Vol) = \\( \\sqrt[3]{64} : \\sqrt[3]{125} = 4 : 5\\). Luas (2D) = \\(4^2 : 5^2 = 16 : 25\\)." },
+                { q: "Balok A: \\(10 \\times 8 \\times 6\\). Balok B sebangun dengan volume \\(3.840\\). Panjang Balok B?", opts: ["\\(15\\)", "\\(20\\)", "\\(24\\)", "\\(30\\)"], ans: "b", discuss: "Vol A = \\(480\\). Rasio Vol B/A = \\(3840 / 480 = 8\\). Berarti perbesaran sisi (1D) = \\( \\sqrt[3]{8} = 2\\) kali lipat. Panjang B = \\(10 \\times 2 = 20\\)." },
+                { q: "Sebuah balon bulat ditiup sehingga diameternya jadi 2x lipat. Perbandingan volume sebelum dan sesudah...", opts: ["\\(1 : 2\\)", "\\(1 : 4\\)", "\\(1 : 8\\)", "\\(1 : 16\\)"], ans: "c", discuss: "Bola itu bangun ruang. Diameter naik 2x (1D) -> Volume naik \\(2^3 = 8x\\)." },
+                { q: "(HOTS) Botol kecil harga Rp 5.000 isi \\(200\\)ml, tinggi \\(10\\)cm. Botol besar (sebangun) tinggi \\(20\\)cm harga Rp 30.000. Manakah yang lebih menguntungkan dibeli?", opts: ["Botol kecil", "Botol besar", "Sama saja", "Tidak bisa ditentukan"], ans: "b", discuss: "Vol botol besar (rasio tinggi 2x) = \\(2^3 \\times 200 = 1600\\) ml. Beli kecil senilai 1600ml butuh \\(8 \\times 5000 = 40.000\\). Karena besar harganya 30.000 (lebih murah dari 40.000), botol besar lebih untung!" },
+                { q: "(HOTS) Sebuah patung perunggu beratnya \\(8\\) kg. Maket patung (sebangun) dari bahan yang HAMPIR sama dibuat dengan skala \\(1:4\\). Perkiraan berat maket?", opts: ["\\(125\\) gram", "\\(500\\) gram", "\\(1\\) kg", "\\(2\\) kg"], ans: "a", discuss: "Berat sebanding dengan volume. Skala 1D = \\(1/4\\). Volume = \\( (1/4)^3 = 1/64\\). Berat maket = \\( (1/64) \\times 8000\\) gram = \\(125\\) gram." }
+            ]
+        };
+
+        // Render Practice Questions for Tabs 1-4
+        for(let tab=1; tab<=4; tab++) {
+            const container = document.getElementById(`q-container-${tab}`);
+            const ansContainer = document.getElementById(`ans-${tab}`);
+            let qHTML = "";
+            let ansHTML = "";
+            
+            qData[tab].forEach((item, index) => {
+                qHTML += `
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <p class="font-bold text-slate-800 mb-3"><span class="bg-violet-100 text-violet-700 px-2 py-1 rounded mr-2">${index+1}</span> ${item.q}</p>
+                        ${item.img ? item.img : ''}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            ${item.opts.map((opt, i) => `
+                                <div class="p-2 border border-slate-200 rounded-lg text-sm hover:bg-violet-50 cursor-pointer">
+                                    <span class="font-bold mr-2 text-slate-500">${String.fromCharCode(65+i)}.</span> ${opt}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                ansHTML += `
+                    <div class="mb-3 border-b border-emerald-200/50 pb-2 last:border-0 last:mb-0 last:pb-0">
+                        <p class="font-bold text-emerald-800">Nomor ${index+1}: Jawaban ${item.ans.toUpperCase()}</p>
+                        <p class="text-emerald-900">${item.discuss}</p>
+                    </div>
+                `;
+            });
+            
+            if(container) container.innerHTML = qHTML;
+            if(ansContainer) ansContainer.innerHTML = ansHTML;
+        }
+
+        // Render Evaluasi Sumatif (Tab 5) - Diperbarui menjadi 25 Soal
+        const summativeData = [
+            qData[1][0], qData[1][1], qData[1][4], qData[1][8], qData[1][9], 
+            qData[2][2], qData[2][3], qData[2][4], qData[2][5], qData[2][8], qData[2][9],
+            qData[3][0], qData[3][1], qData[3][4], qData[3][5], qData[3][8], qData[3][9],
+            qData[4][0], qData[4][1], qData[4][2], qData[4][4], qData[4][6], qData[4][7], qData[4][8], qData[4][9]
+        ];
+
+        const sumContainer = document.getElementById("summative-container");
+        let sumHTML = "";
+        summativeData.forEach((item, index) => {
+            sumHTML += `
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm question-block" id="sum-q-${index}">
+                    <p class="font-bold text-slate-800 mb-3"><span class="bg-amber-100 text-amber-700 px-2 py-1 rounded mr-2">${index+1}</span> ${item.q}</p>
+                    ${item.img ? item.img : ''}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${item.opts.map((opt, i) => `
+                            <label class="flex items-center p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-amber-50 transition-colors radio-label">
+                                <input type="radio" name="q${index}" value="${String.fromCharCode(97+i)}" class="mr-3 w-4 h-4 text-amber-600 focus:ring-amber-500">
+                                <span class="text-slate-700 text-sm"><span class="font-bold mr-2 text-slate-400">${String.fromCharCode(65+i)}.</span> ${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        });
+        if(sumContainer) sumContainer.innerHTML = sumHTML;
+
+        function startLearning() {
+            document.getElementById('landingView').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('landingView').classList.add('hidden');
+                document.getElementById('landingView').classList.remove('flex');
+                
+                document.getElementById('contentView').classList.remove('hidden');
+                document.getElementById('contentView').classList.add('flex');
+                setTimeout(() => {
+                    document.getElementById('contentView').style.opacity = '1';
+                }, 50);
+            }, 500);
+            openTab(1);
+        }
+
+        function goHome() {
+            document.getElementById('contentView').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('contentView').classList.add('hidden');
+                document.getElementById('contentView').classList.remove('flex');
+                
+                document.getElementById('landingView').classList.remove('hidden');
+                document.getElementById('landingView').classList.add('flex');
+                setTimeout(() => {
+                    document.getElementById('landingView').style.opacity = '1';
+                }, 50);
+            }, 500);
+            // Reset evaluation if returning home
+            document.getElementById('summative-result').classList.add('hidden');
+        }
+
+        function openTab(tabId) {
+            // Hide all
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                if(el.id === 'btn-tab-5') {
+                    el.className = "tab-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-sm bg-white text-slate-600 hover:bg-amber-50";
+                } else {
+                    el.className = "tab-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-sm bg-white text-slate-600 hover:bg-violet-50";
+                }
+            });
+            
+            // Show active
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-tab-${tabId}`);
+            
+            if(tabId === 5) {
+                activeBtn.className = "tab-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-sm bg-amber-500 text-white border-2 border-white";
+            } else {
+                activeBtn.className = "tab-btn px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-sm bg-violet-600 text-white";
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkPass(tab) {
+            const val = document.getElementById(`pass-${tab}`).value;
+            const err = document.getElementById(`err-${tab}`);
+            const ans = document.getElementById(`ans-${tab}`);
+            
+            if(val === "matsmpkrab") {
+                ans.classList.remove("hidden");
+                err.classList.add("hidden");
+                document.getElementById(`pass-${tab}`).parentElement.classList.add("hidden");
+                
+                // Reprocess MathJax in the newly revealed section
+                MathJax.typesetPromise([ans]).then(() => {});
+            } else {
+                err.classList.remove("hidden");
+            }
+        }
+
+        function submitSummative() {
+            let score = 0;
+            let discussionHTML = "";
+            
+            summativeData.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const qBlock = document.getElementById(`sum-q-${index}`);
+                
+                if (selected && selected.value === item.ans) {
+                    score += 4; // 25 questions * 4 = 100
+                    qBlock.classList.add('border-emerald-500', 'bg-emerald-50/30');
+                    discussionHTML += `<p class="text-emerald-400"><strong>No ${index+1} (BENAR):</strong> ${item.discuss}</p>`;
+                } else {
+                    qBlock.classList.add('border-rose-500', 'bg-rose-50/30');
+                    discussionHTML += `<p class="text-rose-400"><strong>No ${index+1} (SALAH):</strong> Jawaban benar ${item.ans.toUpperCase()}. ${item.discuss}</p>`;
+                }
+            });
+
+            document.getElementById('final-score').innerText = score;
+            const msgObj = document.getElementById('score-msg');
+            if (score >= 80) msgObj.innerText = "Luar biasa! Pemahaman Kesebangunan-mu sangat solid.";
+            else if (score >= 60) msgObj.innerText = "Bagus! Terus berlatih agar tidak terjebak soal HOTS.";
+            else msgObj.innerText = "Jangan menyerah! Coba pelajari ulang rumus perbandingan.";
+
+            document.getElementById('summative-discussion').innerHTML = discussionHTML;
+            document.getElementById('summative-result').classList.remove('hidden');
+            
+            // Reprocess MathJax in discussion
+            MathJax.typesetPromise([document.getElementById('summative-discussion')]).then(() => {});
+            
+            // Scroll to result
+            document.getElementById('summative-result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Apply background logic for radio buttons on selection
+        document.addEventListener('change', function(e) {
+            if(e.target.type === 'radio') {
+                const name = e.target.name;
+                const labels = document.querySelectorAll(`input[name="${name}"]`);
+                labels.forEach(radio => {
+                    radio.closest('label').classList.remove('bg-amber-100', 'border-amber-400');
+                });
+                e.target.closest('label').classList.add('bg-amber-100', 'border-amber-400');
+            }
+        });
+        
+        // Initial Typeset
+        window.onload = () => {
+            MathJax.typeset();
+        };
+    </script>
+</body>
+</html>
